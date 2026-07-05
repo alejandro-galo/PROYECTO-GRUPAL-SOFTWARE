@@ -1,18 +1,21 @@
 <?php
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
+
 // Iniciar la sesión aquí, como único punto de entrada.
-session_start();
+if (session_status() == PHP_SESSION_NONE) { session_start(); }
 
 // --- CONFIGURACIÓN GLOBAL DE LA APLICACIÓN ---
 $config = [
     'moneda' => '$',
     'nombre_tienda' => 'GestiónPRO'
 ];
+
 function getConfig($key) {
     global $config;
     return $config[$key] ?? null;
 }
+
 function getMoneda() {
     if (isset($_SESSION['moneda_usuario']) && !empty($_SESSION['moneda_usuario'])) {
         return $_SESSION['moneda_usuario'];
@@ -38,9 +41,11 @@ function redirigir($url) {
     header("Location: " . $url);
     exit();
 }
+
 function tienePermiso($permiso) {
     if (isset($_SESSION['permisos']) && in_array($permiso, $_SESSION['permisos'])) {
         return true;
     }
     return false;
 }
+?>
